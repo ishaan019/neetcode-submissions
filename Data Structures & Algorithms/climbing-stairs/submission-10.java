@@ -1,0 +1,31 @@
+class Solution {
+    public int climbStairs(int n) {
+
+        int[] dp = new int[n + 1];
+        
+        return dfs(n, dp);
+        
+    }
+
+    private int dfs(int n, int[] dp) {
+        if(n < 0) {
+            return 0;
+        }
+
+        if(n == 0) {
+            return 1;
+        }
+
+        if(dp[n] != 0) {
+            return dp[n];
+        }
+
+        int steps1 = dfs(n - 1, dp);
+        int steps2 = dfs(n - 2, dp);
+
+        dp[n] = steps1 + steps2;
+        return dp[n];
+    }
+
+
+}
